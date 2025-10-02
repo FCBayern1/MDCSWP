@@ -1,0 +1,63 @@
+# 数据集文件
+*.csv
+*.npz
+*.pkl
+*.swf
+*.pdf
+
+# 构建输出
+**/target/
+**/build/
+**/dist/
+**/out/
+
+# 实验输出和日志
+**/output/
+**/metrics*/
+**/logs/
+**/Tensorboard/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.claude/
+
+# 依赖库
+**/lib-gpu/
+**/node_modules/
+
+# 模型文件
+*.h5
+*.pt
+*.pth
+*.onnx
+*.pb
+
+# 临时文件
+*.tmp
+*.log
+*.bak
+*.swp
+*~
+nul
+
+# 配置文件（如果包含敏感信息）
+# config.yml
+
+# OS
+.DS_Store
+Thumbs.db

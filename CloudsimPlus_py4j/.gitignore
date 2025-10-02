@@ -1,0 +1,48 @@
+# 数据文件
+*.json
+*.csv
+*.pth
+*.pkl
+*.h5
+*.npy
+*.npz
+
+# Python相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# IDE相关
+.vscode/
+.idea/
+*.sublime-*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+temp/
+tmp/
+
+# 敏感信息
+.env
+config.ini
+secrets.yaml
