@@ -1,5 +1,6 @@
 package com.mdcswp.josh.test;
 
+import com.mdcswp.josh.CloudletDescriptor;
 import com.mdcswp.josh.datacenters.GreenDatacenterSimple;
 import com.mdcswp.josh.utils.WorkloadFileReader;
 import org.cloudsimplus.brokers.DatacenterBrokerSimple;
@@ -162,28 +163,24 @@ public class TestWorkloadDistribution {
      */
     private void loadAndDistributeWorkload() {
         LOGGER.info("加载LLNL工作负载...");
-        
-        String swfFile = "F:\\MDCSWP\\LLNL-Atlas-2006-2.1-cln.swf";
-        WorkloadFileReader reader = new WorkloadFileReader();
-        
 
-        reader.setMipsPerPe(VM_MIPS);
+        String swfFile = "F:\\MDCSWP\\LLNL-Atlas-2006-2.1-cln.swf";
+        WorkloadFileReader reader = new WorkloadFileReader(swfFile, "SWF", VM_MIPS);
 
         // 加载任务
-        List<WorkloadFileReader.CloudletDescriptor> descriptors = 
-            reader.loadWorkload(swfFile, MAX_CLOUDLETS);
+        List<CloudletDescriptor> descriptors = reader.generateDescriptors();
 
         LOGGER.info("从LLNL文件加载了 {} 个任务\n", descriptors.size());
 
         // 转换为Cloudlets并分配到不同的broker
         allCloudlets = new ArrayList<>();
-        
+
         // 使用轮询方式分配任务到不同的数据中心
         for (int i = 0; i < descriptors.size(); i++) {
-            WorkloadFileReader.CloudletDescriptor desc = descriptors.get(i);
-            
+            CloudletDescriptor desc = descriptors.get(i);
+
             // 创建Cloudlet
-            Cloudlet cloudlet = desc.toCloudlet(VM_MIPS);
+            Cloudlet cloudlet = desc.toCloudlet();
             
             // 限制PE数量以适应VM
             if (cloudlet.getPesNumber() > VM_PES) {

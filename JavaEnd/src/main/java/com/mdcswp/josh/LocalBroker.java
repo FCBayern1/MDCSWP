@@ -6,10 +6,7 @@ import org.cloudsimplus.cloudlets.CloudletExecution;
 import org.cloudsimplus.core.CloudSimPlus;
 import org.cloudsimplus.core.CloudSimTag;
 import org.cloudsimplus.core.events.SimEvent;
-import org.cloudsimplus.schedulers.cloudlet.CloudletSchedulerTimeShared;
 import org.cloudsimplus.vms.Vm;
-import org.cloudsimplus.vms.VmSimple;
-import org.cloudsimplus.utilizationmodels.UtilizationModelDynamic;
 import org.cloudsimplus.listeners.CloudletVmEventInfo;
 import org.cloudsimplus.listeners.EventListener;
 import org.slf4j.Logger;
@@ -84,7 +81,7 @@ public class LocalBroker extends DatacenterBrokerSimple {
         });
     }
 
-        /**
+    /**
      * Adds an on-finish listener to the specified Cloudlet. The listener logs
      * detailed information
      * about the Cloudlet's execution and calculates the wait time for the Cloudlet
@@ -344,10 +341,6 @@ public class LocalBroker extends DatacenterBrokerSimple {
         return Vm.NULL;
     }
 
-    public List<Cloudlet> getInputCloudlets() {
-        return inputCloudlets;
-    }
-
     /**
      * Gets the waiting times of cloudlets that finished execution since the last
      * time this method was called.
@@ -369,16 +362,6 @@ public class LocalBroker extends DatacenterBrokerSimple {
      */
     public List<Cloudlet> getCloudletsFinishedLastStep(double currentClock) {
         return cloudletsFinishedLastTimestep;
-    }
-
-    /**
-     * Gets the arrival time map for cloudlets. This map contains the submission
-     * delay
-     * for each cloudlet, which is used to determine when the cloudlet should be
-     * executed.
-     */
-    public Map<Long, Double> getCloudletArrivalTimeMap() {
-        return cloudletArrivalTimeMap;
     }
 
     /** Gets the number of cloudlets currently waiting in the internal queue. */
@@ -410,6 +393,16 @@ public class LocalBroker extends DatacenterBrokerSimple {
     public void clearFinishedWaitTimes() {
         cloudletsFinishedLastTimestep.clear();
         cloudletsFinishedWaitTimeLastTimestep.clear();
+    }
+
+    /** Gets the map of cloudlet arrival times. */
+    public Map<Long, Double> getCloudletArrivalTimeMap() {
+        return cloudletArrivalTimeMap;
+    }
+
+    /** Gets the list of input cloudlets. */
+    public List<Cloudlet> getInputCloudlets() {
+        return inputCloudlets;
     }
 
 }

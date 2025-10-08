@@ -1,6 +1,6 @@
 package com.mdcswp.josh.tables;
 
-import giu.edu.cspg.CloudletCost;
+import com.mdcswp.josh.CloudletCost;
 import org.cloudsimplus.builders.tables.CloudletsTableBuilder;
 import org.cloudsimplus.builders.tables.Table;
 import org.cloudsimplus.builders.tables.TableColumn;

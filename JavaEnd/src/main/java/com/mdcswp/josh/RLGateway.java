@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import lombok.Getter;
+import lombok.Setter;
 import org.cloudsimplus.cloudlets.Cloudlet;
 import org.cloudsimplus.hosts.Host;
 import org.cloudsimplus.vms.Vm;
@@ -20,6 +21,7 @@ import com.mdcswp.josh.utils.SimulationResultUtils;
 import py4j.GatewayServer;
 
 @Getter
+@Setter
 public class RLGateway {
     private static final Logger LOGGER = LoggerFactory.getLogger(RLGateway.class.getSimpleName());
     private static final DecimalFormat df = new DecimalFormat("#.###");
@@ -559,5 +561,19 @@ public class RLGateway {
         return treeList.stream().mapToInt(Integer::intValue).toArray();
     }
 
+    /** Allows Python to cleanly shut down the simulation and gateway. */
+    public void close() {
+        LOGGER.info("Received close request from Python.");
+        if (simulationCore != null) {
+            // Print results before stopping
+            SimulationResultUtils.printAndSaveResults(simulationCore, settings.getSimulationName());
+            simulationCore.stopSimulation();
+        }
+        // Trigger JVM shutdown
+        if (gatewayServer != null) {
+            LOGGER.info("Initiating gateway shutdown via Main.initiateShutdown.");
+            Main.initiateShutdown(this.gatewayServer);
+        }
+    }
 
 }

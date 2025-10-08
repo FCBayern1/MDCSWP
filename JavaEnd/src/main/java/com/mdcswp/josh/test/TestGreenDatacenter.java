@@ -1,5 +1,6 @@
 package com.mdcswp.josh.test;
 
+import com.mdcswp.josh.CloudletDescriptor;
 import com.mdcswp.josh.brokers.GlobalBrokerRoundRobin;
 import com.mdcswp.josh.datacenters.GreenDatacenterSimple;
 import com.mdcswp.josh.utils.WorkloadFileReader;
@@ -148,18 +149,16 @@ public class TestGreenDatacenter {
         LOGGER.info("加载LLNL工作负载...");
 
         String swfFile = "F:\\MDCSWP\\LLNL-Atlas-2006-2.1-cln.swf";
-        WorkloadFileReader reader = new WorkloadFileReader();
-        reader.setMipsPerPe(VM_MIPS);
+        WorkloadFileReader reader = new WorkloadFileReader(swfFile, "SWF", VM_MIPS);
 
-        List<WorkloadFileReader.CloudletDescriptor> descriptors =
-            reader.loadWorkload(swfFile, MAX_CLOUDLETS);
+        List<CloudletDescriptor> descriptors = reader.generateDescriptors();
 
         LOGGER.info("从LLNL文件加载了 {} 个任务\n", descriptors.size());
 
         cloudletList = new ArrayList<>();
         for (int i = 0; i < descriptors.size(); i++) {
-            WorkloadFileReader.CloudletDescriptor desc = descriptors.get(i);
-            Cloudlet cloudlet = desc.toCloudlet(VM_MIPS);
+            CloudletDescriptor desc = descriptors.get(i);
+            Cloudlet cloudlet = desc.toCloudlet();
 
             if (cloudlet.getPesNumber() > VM_PES) {
                 cloudlet.setPesNumber(VM_PES);

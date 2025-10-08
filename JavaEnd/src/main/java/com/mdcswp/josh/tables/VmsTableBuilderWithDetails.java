@@ -56,21 +56,29 @@ public class VmsTableBuilderWithDetails extends TableBuilderAbstract<Vm> {
 
     /**
      * Returns the status of the VM as a string.
-     * 
+     *
      * @param vm The VM to get the status from.
      * @return The status of the VM as a string.
      */
     private String getStatus(Vm vm) {
-        return switch (vm) {
-            case Vm v when v.isFailed() -> "FAILED";
-            case Vm v when v.isFinished() -> "FINISHED";
-            case Vm v when v.isShuttingDown() -> "SHUTTING_DOWN";
-            case Vm v when v.isInMigration() -> "MIGRATING";
-            case Vm v when v.isIdle() -> "IDLE";
-            case Vm v when v.hasStarted() -> "EXECUTING";
-            case Vm v when v.isStartingUp() -> "STARTING";
-            case Vm v when v.isWorking() -> "WORKING";
-            default -> "UNKNOWN";
-        };
+        if (vm.isFailed()) {
+            return "FAILED";
+        } else if (vm.isFinished()) {
+            return "FINISHED";
+        } else if (vm.isShuttingDown()) {
+            return "SHUTTING_DOWN";
+        } else if (vm.isInMigration()) {
+            return "MIGRATING";
+        } else if (vm.isIdle()) {
+            return "IDLE";
+        } else if (vm.hasStarted()) {
+            return "EXECUTING";
+        } else if (vm.isStartingUp()) {
+            return "STARTING";
+        } else if (vm.isWorking()) {
+            return "WORKING";
+        } else {
+            return "UNKNOWN";
+        }
     }
 }
